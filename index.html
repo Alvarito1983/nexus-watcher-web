@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS Watcher — Update Detection</title>
+  <meta name="description" content="Docker image update detection for the NEXUS Ecosystem. Digest-based, with rollback support." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 192 192" fill="none">
+          <rect width="192" height="192" rx="40" fill="#1a1500"/>
+          <rect x="18" y="18" width="72" height="72" rx="14" fill="#F0A500"/>
+          <rect x="102" y="18" width="72" height="72" rx="14" fill="#F0A500" opacity="0.55"/>
+          <rect x="18" y="102" width="72" height="72" rx="14" fill="#F0A500" opacity="0.3"/>
+          <rect x="102" y="102" width="72" height="72" rx="14" fill="none" stroke="#F0A500" stroke-width="5"/>
+          <path d="M112 118 L122 118 L130 145 L138 128 L146 145 L154 118 L164 118 L152 156 L142 156 L138 142 L134 156 L124 156 Z" fill="#F0A500"/>
+        </svg>
+        <span class="nav-name">NEXUS Watcher</span>
+      </div>
+      <div class="nav-links">
+        <a href="https://github.com/Alvarito1983/nexus-watcher" target="_blank" class="nav-link" data-i18n="nav.github">GitHub</a>
+        <a href="https://hub.docker.com/r/afraguas1983/nexus-watcher" target="_blank" class="nav-link" data-i18n="nav.dockerhub">Docker Hub</a>
+        <a href="https://github.com/Alvarito1983/NEXUS" target="_blank" class="nav-link" data-i18n="nav.nexus">NEXUS</a>
+        <button class="lang-btn" id="langBtn">ES</button>
+        <a href="https://github.com/Alvarito1983/nexus-watcher" target="_blank" class="nav-cta" data-i18n="nav.getstarted">Get started</a>
+      </div>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="https://github.com/Alvarito1983/nexus-watcher" target="_blank" data-i18n="nav.github">GitHub</a>
+      <a href="https://hub.docker.com/r/afraguas1983/nexus-watcher" target="_blank" data-i18n="nav.dockerhub">Docker Hub</a>
+      <a href="https://github.com/Alvarito1983/NEXUS" target="_blank" data-i18n="nav.nexus">NEXUS</a>
+      <a href="https://github.com/Alvarito1983/nexus-watcher" target="_blank" data-i18n="nav.getstarted">Get started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="badge" data-i18n="hero.badge">Open source · MIT License · NEXUS Ecosystem</div>
+      <h1 class="hero-title" data-i18n="hero.title">Docker updates.<br/><span class="accent">Always under control.</span></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Detect when your Docker images have new versions available — using SHA256 digest comparison, not just tags. Notify, update or rollback with one click.</p>
+      <div class="hero-actions">
+        <div class="install-box">
+          <span class="install-label" data-i18n="hero.install">Quick install</span>
+          <div class="install-cmd">
+            <code id="installCmd">docker run -d -p 9091:3002 afraguas1983/nexus-watcher</code>
+            <button class="copy-btn" id="copyBtn" title="Copy">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="https://github.com/Alvarito1983/nexus-watcher" target="_blank" class="btn-primary" data-i18n="hero.cta">View on GitHub →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">SHA256</span><span class="stat-label" data-i18n="hero.stat1">digest comparison</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">↩</span><span class="stat-label" data-i18n="hero.stat2">rollback support</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">MIT</span><span class="stat-label" data-i18n="hero.stat3">license</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT -->
+  <section class="screenshot-section">
+    <div class="container">
+      <div class="screen-wrap">
+        <div class="screen-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="screen-url">localhost:9091</span>
+        </div>
+        <img src="./screenshot.png" alt="NEXUS Watcher panel" class="screen-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <div class="screen-placeholder">
+          <div class="placeholder-inner">
+            <svg width="48" height="48" viewBox="0 0 192 192" fill="none">
+              <rect width="192" height="192" rx="40" fill="#1a1500"/>
+              <rect x="18" y="18" width="72" height="72" rx="14" fill="#F0A500"/>
+              <rect x="102" y="18" width="72" height="72" rx="14" fill="#F0A500" opacity="0.55"/>
+              <rect x="18" y="102" width="72" height="72" rx="14" fill="#F0A500" opacity="0.3"/>
+              <rect x="102" y="102" width="72" height="72" rx="14" fill="none" stroke="#F0A500" stroke-width="5"/>
+              <path d="M112 118 L122 118 L130 145 L138 128 L146 145 L154 118 L164 118 L152 156 L142 156 L138 142 L134 156 L124 156 Z" fill="#F0A500"/>
+            </svg>
+            <span data-i18n="screen.placeholder">Add your screenshot here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why-section">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-text">
+          <p class="section-label" data-i18n="why.label">Why NEXUS Watcher</p>
+          <h2 data-i18n="why.title">Watchtower updates blindly.<br/>NEXUS Watcher is <span class="accent">precise</span>.</h2>
+          <p data-i18n="why.desc">Watchtower checks tags — but if your image is tagged latest and the content changes, it won't know. NEXUS Watcher compares SHA256 digests directly against the registry. No false negatives. No surprises.</p>
+          <div class="compare">
+            <div class="compare-row">
+              <span class="compare-item good" data-i18n="compare.1">✓ Digest-based — catches latest changes</span>
+              <span class="compare-item good" data-i18n="compare.2">✓ Rollback to previous digest</span>
+              <span class="compare-item good" data-i18n="compare.3">✓ Notify only or auto-update mode</span>
+              <span class="compare-item good" data-i18n="compare.4">✓ Configurable interval from the UI</span>
+            </div>
+          </div>
+        </div>
+        <div class="why-visual">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="terminal-title">NEXUS Watcher — scan</span>
+            </div>
+            <div class="terminal-body">
+              <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">docker run -d -p 9091:3002 \<br/>&nbsp;&nbsp;-v /var/run/docker.sock:/var/run/docker.sock \<br/>&nbsp;&nbsp;afraguas1983/nexus-watcher</span></div>
+              <div class="t-line t-delay1"><span class="t-amber">→</span> <span class="t-cmd">Scanning 23 images...</span></div>
+              <div class="t-line t-delay2"><span class="t-amber">🔔</span> <span class="t-cmd">Update found: nginx:latest</span></div>
+              <div class="t-line t-delay3"><span class="t-amber">🔔</span> <span class="t-cmd">Update found: portainer/portainer-ce:latest</span></div>
+              <div class="t-line t-delay4"><span class="t-amber">→</span> <span class="t-cmd">Open http://localhost:9091</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="container">
+      <p class="section-label" data-i18n="features.label">Features</p>
+      <h2 data-i18n="features.title">Everything you need to keep<br/>your images up to date.</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 data-i18n="f1.title">Digest-based detection</h3>
+          <p data-i18n="f1.desc">Compares SHA256 local digest vs registry. Catches updates even when the tag stays the same — perfect for latest.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 data-i18n="f2.title">Two scan modes</h3>
+          <p data-i18n="f2.desc">Notify only — detect and show in dashboard, you decide. Or auto-update — pull and recreate containers automatically.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">↩️</div>
+          <h3 data-i18n="f3.title">Rollback support</h3>
+          <p data-i18n="f3.desc">Saves the previous digest before updating. If something breaks, one click restores the previous version.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3 data-i18n="f4.title">Configurable interval</h3>
+          <p data-i18n="f4.desc">1h, 3h, 6h, 12h or 24h — choose from the Settings tab. Applied live without restarting the container.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📬</div>
+          <h3 data-i18n="f5.title">Telegram alerts</h3>
+          <p data-i18n="f5.desc">Instant notification when an update is found or applied. Configure bot token and chat ID from the UI.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3 data-i18n="f6.title">Full EN/ES i18n</h3>
+          <p data-i18n="f6.desc">English and Spanish UI out of the box. Preference saved locally — switch with one click.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3 data-i18n="f7.title">Authentication</h3>
+          <p data-i18n="f7.desc">JWT login with configurable admin credentials. All API endpoints are protected.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 data-i18n="f8.title">Scan history</h3>
+          <p data-i18n="f8.desc">Full log of every scan with results, updates found and errors. Know exactly what happened and when.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3 data-i18n="f9.title">NEXUS Ecosystem ready</h3>
+          <p data-i18n="f9.desc">Integrates with NEXUS dashboard and NEXUS Notify. Set NEXUS_URL and the ecosystem activates automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <p class="section-label" data-i18n="how.label">How it works</p>
+      <h2 data-i18n="how.title">Simple. Precise. Reliable.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3 data-i18n="step1.title">List local images</h3>
+          <p data-i18n="step1.desc">On startup and on schedule, Watcher lists all images via the Docker API.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3 data-i18n="step2.title">Fetch registry digest</h3>
+          <p data-i18n="step2.desc">Queries Docker Hub or GHCR for the current Docker-Content-Digest of each image.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3 data-i18n="step3.title">Compare digests</h3>
+          <p data-i18n="step3.desc">Compares local vs registry SHA256. If different — update available. No false positives.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3 data-i18n="step4.title">Notify or update</h3>
+          <p data-i18n="step4.desc">Sends a Telegram alert and shows the update in the dashboard. In auto mode, pulls and recreates the container.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM -->
+  <section class="security-section">
+    <div class="container">
+      <div class="security-inner">
+        <div class="security-badge">🧩</div>
+        <h2 data-i18n="eco.title">Part of the NEXUS Ecosystem</h2>
+        <p data-i18n="eco.desc">NEXUS Watcher works great standalone. But when combined with NEXUS, NEXUS Notify and NEXUS OS, it becomes part of a complete homelab management suite. <strong>Each tool works. Together, they think.</strong></p>
+        <div class="security-points">
+          <div class="sec-point"><span class="t-amber">✓</span> <span data-i18n="eco.1">NEXUS OS — unified dashboard & SSO</span></div>
+          <div class="sec-point"><span class="t-amber">✓</span> <span data-i18n="eco.2">NEXUS — Docker container manager</span></div>
+          <div class="sec-point"><span class="t-amber">✓</span> <span data-i18n="eco.3">NEXUS Notify — unified alert routing</span></div>
+          <div class="sec-point"><span class="t-amber">✓</span> <span data-i18n="eco.4">One env var activates full integration</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 data-i18n="cta.title">Ready to stop missing updates?</h2>
+      <p data-i18n="cta.desc">One command. All your Docker images, monitored.</p>
+      <div class="cta-cmd">
+        <code>docker run -d -p 9091:3002 -v /var/run/docker.sock:/var/run/docker.sock afraguas1983/nexus-watcher</code>
+      </div>
+      <div class="cta-actions">
+        <a href="https://github.com/Alvarito1983/nexus-watcher" target="_blank" class="btn-primary" data-i18n="cta.github">View on GitHub →</a>
+        <a href="https://hub.docker.com/r/afraguas1983/nexus-watcher" target="_blank" class="btn-secondary" data-i18n="cta.hub">Docker Hub</a>
+        <a href="https://github.com/Alvarito1983/NEXUS" target="_blank" class="btn-secondary" data-i18n="cta.nexus">NEXUS →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <svg width="20" height="20" viewBox="0 0 192 192" fill="none">
+            <rect width="192" height="192" rx="40" fill="#1a1500"/>
+            <rect x="18" y="18" width="72" height="72" rx="14" fill="#F0A500"/>
+            <rect x="102" y="18" width="72" height="72" rx="14" fill="#F0A500" opacity="0.55"/>
+            <rect x="18" y="102" width="72" height="72" rx="14" fill="#F0A500" opacity="0.3"/>
+            <rect x="102" y="102" width="72" height="72" rx="14" fill="none" stroke="#F0A500" stroke-width="5"/>
+            <path d="M112 118 L122 118 L130 145 L138 128 L146 145 L154 118 L164 118 L152 156 L142 156 L138 142 L134 156 L124 156 Z" fill="#F0A500"/>
+          </svg>
+          <span>NEXUS Watcher</span>
+        </div>
+        <p class="footer-copy" data-i18n="footer.copy">© 2026 alvaro_lab · MIT License</p>
+        <div class="footer-links">
+          <a href="https://github.com/Alvarito1983/nexus-watcher" target="_blank">GitHub</a>
+          <a href="https://hub.docker.com/r/afraguas1983/nexus-watcher" target="_blank">Docker Hub</a>
+          <a href="https://github.com/Alvarito1983/NEXUS" target="_blank">NEXUS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
