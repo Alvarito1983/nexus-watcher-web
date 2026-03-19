@@ -1,0 +1,10 @@
+services:
+  nexus-watcher-web:
+    image: nginx:alpine
+    container_name: nexus-watcher-web
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    volumes:
+      - ./src:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
